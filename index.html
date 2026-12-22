@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Uzel daftar</title>
+<title>Konstruksiyalar daftari</title>
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Uzel daftar">
+<meta name="apple-mobile-web-app-title" content="Konstruksiya">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#f4f4f1" media="(prefers-color-scheme:light)">
 <meta name="theme-color" content="#15171a" media="(prefers-color-scheme:dark)">
@@ -54,7 +54,7 @@ pattern path{stroke:var(--hat);stroke-width:.55;fill:none}pattern circle{fill:no
 </style>
 </head>
 <body><main id="app"></main>
-<script src="axon.js"></script><script src="draw.js"></script><script src="data.js"></script><script src="quiz.js"></script>
+<script src="axon.js"></script><script src="draw.js"></script><script src="data.js"></script><script src="umumiy.js"></script><script src="quiz.js"></script>
 <script>
 const KEY = 'uzel-daftar', app = document.getElementById('app');
 let st = { best: {}, seen: {} }; // best: mavzu bo'yicha eng yaxshi natija, seen: ochilgan mavzular
@@ -75,7 +75,7 @@ const axon = (t, v) => { const k = t.id + t.v.indexOf(v), [h, n] = AXON[k]; retu
 let offText = '';
 function home() {
   const state = t => st.best[t.id] ? st.best[t.id] : st.seen[t.id] ? "o'qilgan" : '';
-  show(`<h1>Uzel daftar</h1><p class="dim">Bir uzel, turli davlatlar yechimi: qanday qurilgan, o'lchami qancha va nega shunday.</p>
+  show(`<h1>Konstruksiyalar daftari</h1><p class="dim">Qurilish konstruksiyalari: bino yukni qanday ko'taradi, qismlari qanday quriladi, o'lchami qancha va nega shunday. Turlari va turli davlatlar yechimi taqqoslanadi.</p>
   <button class="main" data-a="quiz">Aralash mashq, 8 savol</button>
   ${Object.entries(SECS).map(([k, name]) => `<section><h2>${name}</h2><div class="list">${TOPICS.filter(t => t.s === k).map(t => `<button data-a="open" data-v="${t.id}"><span>${t.t}<br><span class="dim">${[...new Set(t.v.map(v => v.c))].join(', ')}</span></span><span class="dim">${state(t)}</span></button>`).join('')}</div></section>`).join('')}
   <p class="dim">Bu o'quv qo'llanma. Loyiha uchun amaldagi me'yorning o'zini oching: qiymatlar tahrirga qarab o'zgaradi.</p><p class="dim" id="off">${offText}</p>`,
@@ -108,7 +108,7 @@ function quiz(qs, t, i = 0, right = 0) {
       { back: leave, again: () => quiz(pick(t ? [t] : TOPICS), t) });
   }
   const x = qs[i], o = shuffle(x.o);
-  let svg = !x.v ? '' : x.kind === 'Qaysi davlat?' ? cut(x.t, x.v) : axon(x.t, x.v); // davlat savolida o'lchamlar ham kerak
+  let svg = !x.v ? '' : x.kind.startsWith('Qaysi') ? cut(x.t, x.v) : axon(x.t, x.v); // davlat savolida o'lchamlar ham kerak
   if (x.hot) svg = svg.replace(new RegExp(`class="num">(<circle[^>]*><text[^>]*>${x.hot}<)`), 'class="num hot">$1');
   show(`${back(`${i + 1} / ${qs.length}`)}<p class="dim">${x.t.t}. ${x.kind}</p>${svg ? `<div class="draw quiz">${svg}</div>` : ''}<h2>${x.q}</h2>
   <div class="opts">${o.map((a, j) => `<button data-a="ans" data-v="${j}">${a}</button>`).join('')}</div><div class="end" id="next" aria-live="polite"></div>`,
@@ -118,11 +118,14 @@ function quiz(qs, t, i = 0, right = 0) {
     if (!ok) b.className = 'no'; else right++;
     i++;
     const n = document.getElementById('next');
-    n.innerHTML = `<p>${ok ? "To'g'ri." : "Noto'g'ri. To'g'ri javob yashil ramkada."}${x.v && x.kind === 'Qaysi davlat?' ? ` ${x.v.n}: ${x.v.when}` : ''}</p><button class="main" data-a="next">Davom etish</button>`;
+    n.innerHTML = `<p>${ok ? "To'g'ri." : "Noto'g'ri. To'g'ri javob yashil ramkada."}${x.v && x.kind.startsWith('Qaysi') ? ` ${x.v.n}: ${x.v.when}` : ''}</p><button class="main" data-a="next">Davom etish</button>`;
     n.scrollIntoView({ block: 'nearest' });
   } });
 }
-home();
+// Vidjetdan keladigan havola: #muz0 shu konstruksiyani ochadi
+const fromHash = () => { const k = location.hash.slice(1), t = TOPICS.find(t => k.startsWith(t.id) && t.v[k.slice(t.id.length)]); if (t) topic(t, +k.slice(t.id.length)); else home(); };
+addEventListener('hashchange', fromHash);
+fromHash();
 const offline = s => { offText = s; const p = document.getElementById('off'); if (p) p.textContent = s; };
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(async () => {
   const c = await caches.open('uzel-daftar-img-1'), all = Object.keys(AXON).flatMap(k => [`img/${k}a.avif`, `img/${k}k.avif`]), have = new Set((await c.keys()).map(r => r.url)), need = all.filter(u => !have.has(new URL(u, location).href));

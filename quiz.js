@@ -4,8 +4,8 @@ const label = (t, v) => t.v.filter(x => x.c === v.c).length > 1 ? `${v.c}: ${v.n
 function questions(t) {
   const out = t.z.map(([q, ...o]) => ({ t, kind: 'Nega?', q, o }));
   for (const v of t.v) {
-    out.push({ t, v, kind: 'Qaysi davlat?', q: "Bu yechim qaysi davlatga xos?", o: [label(t, v), ...t.v.filter(x => x !== v).map(x => label(t, x))] });
-    if (v.L.length > 2) v.L.forEach((name, i) => out.push({ t, v, hot: i + 1, kind: 'Qatlamni toping', q: `${i + 1} raqami nimani ko'rsatyapti?`, o: [name, ...shuffle(v.L.filter(x => x !== name)).slice(0, 3)] }));
+    out.push({ t, v, kind: t.g ? 'Qaysi tur?' : 'Qaysi davlat?', q: t.g ? 'Bu konstruksiya qaysi turga kiradi?' : "Bu yechim qaysi davlatga xos?", o: [label(t, v), ...t.v.filter(x => x !== v).map(x => label(t, x))] });
+    if (v.L.length > 2) v.L.forEach((name, i) => out.push({ t, v, hot: i + 1, kind: t.g ? 'Qismni toping' : 'Qatlamni toping', q: `${i + 1} raqami nimani ko'rsatyapti?`, o: [name, ...shuffle(v.L.filter(x => x !== name)).slice(0, 3)] }));
     const [what, val, , why] = v.d[0];
     const other = shuffle(t.v.filter(x => x !== v).flatMap(x => x.d.map(r => r[3]))).slice(0, 2);
     out.push({ t, v, kind: 'Nega bunday?', q: `${v.c}. ${what}: ${val}. Sababi nima?`, o: [why, ...other] });

@@ -1,5 +1,5 @@
 // M: me'yor hujjatidagi qiymat, O: odatiy (loyihada o'zgaradi). d: [nima, qiymat, M|O, nega]
-const SECS = { p: "Poydevor va yerto'la", d: 'Devor, tom, issiqlik', k: 'Karkas va zilzila', e: "O'lcham va ergonomika" };
+let SECS = { p: "Poydevor va yerto'la", d: 'Devor, tom, issiqlik', k: 'Karkas va zilzila', e: "O'lcham va ergonomika" };
 const TOPICS = [
 { id: 'muz', s: 'p', t: "Muzlaydigan gruntda sayoz poydevor", ru: 'Глубина заложения и морозное пучение',
   q: "Nam grunt muzlaganda kengayadi va poydevorni ko'taradi (морозное пучение). Bahorda erib, yana cho'kadi. Uch davlat bu muammoni uch xil hal qiladi: chuqurga tushish, isitib qo'yish yoki yaxlit plita.",

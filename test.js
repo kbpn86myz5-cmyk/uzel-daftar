@@ -1,6 +1,6 @@
 // node test.js
 const fs = require('fs'), assert = require('assert');
-const src = ['axon.js', 'draw.js', 'data.js', 'quiz.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+const src = ['axon.js', 'draw.js', 'data.js', 'umumiy.js', 'quiz.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
 const { AXON, TOPICS, SECS, questions, pick } = new Function(src + ';return{AXON,TOPICS,SECS,questions,pick}')();
 assert.equal(new Set(TOPICS.map(t => t.id)).size, TOPICS.length);
 let n = 0, q = 0;

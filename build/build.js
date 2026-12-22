@@ -1,13 +1,13 @@
 // node build/build.js [mavzu] : hamma rasm va axon.js ni qayta yasaydi (macOS: cc, sips)
 const fs = require('fs'), os = require('os'), path = require('path'), { execFileSync, execFile } = require('child_process');
 const root = path.join(__dirname, '..'), rd = f => fs.readFileSync(path.join(root, f), 'utf8'), only = process.argv[2], spp = +process.argv[3] || 24;
-const { TOPICS, pen } = new Function(rd('draw.js') + rd('data.js') + ';return{TOPICS,pen}')(), SC = require('./scenes.js');
+const { TOPICS, pen } = new Function(rd('draw.js') + rd('data.js') + rd('umumiy.js') + ';return{TOPICS,pen}')(), SC = require('./scenes.js');
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'uzel-')), bin = path.join(tmp, 'render');
 execFileSync('cc', ['-O3', '-ffast-math', '-w', '-o', bin, path.join(__dirname, 'render.c'), '-lm']);
 const K = 3, W = 360, axf = path.join(root, 'axon.js'), AX = fs.existsSync(axf) ? new Function(fs.readFileSync(axf, 'utf8') + ';return AXON')() : {}, jobs = [];
 const FLATNAME = { water: 'frozen', plaster: 'plaster' };
 for (const t of TOPICS) t.v.forEach((v, i) => {
-  if (only && t.id !== only) return;
+  if (only && !only.split(',').includes(t.id)) return;
   const key = t.id + i; v.draw(); const { k, PAD, ops, h } = pen.last;
   jobs.push([key + 'k', [W * K, h * K, 1 / (k * K), -PAD / k, -PAD / k, 0, 0, 1e18, 1, 9].join(' ') + '\n' + ops.map(o => o[0] === 'P' ? `P ${o[1]} 2 0 10 ${o.length - 2} ${o.slice(2).flat().join(' ')}` : o[0] === 'C' ? `C ${o[1]} ${o[2]} ${o[3]} 0 ${o[2]} ${o[3]} 10 ${o[4]}` : `B ${FLATNAME[o[1]] || o[1]} ${o[2]} ${o[3]} 0 ${o[2] + o[4]} ${o[3] + o[5]} 10 0`).join('\n')]);
   const s = SC[t.id][i](), az = s.az * Math.PI / 180, el = s.el * Math.PI / 180, sa = Math.sin(az), ca = Math.cos(az), se = Math.sin(el), ce = Math.cos(el);
