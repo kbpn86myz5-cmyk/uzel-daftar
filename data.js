@@ -253,7 +253,7 @@ const TOPICS = [
     why: "Yer juda qimmat va uylar kichik: zina qancha tik bo'lsa, shuncha kam joy oladi. Qonun faqat eng chekka chegarani beradi, yaxshi loyihachi yotiqroq qiladi. 2·230 + 150 = 610, ya'ni qadam formulasi bajariladi, lekin baribir xavfli. Demak bitta formula yetmaydi.",
     when: "Juda tor uy. Qariyalar uchun yaramaydi.", src: '建築基準法施行令 第23条' },
   { c: 'Rossiya', n: 'Yotiq marsh 1:2', ru: 'Марш с уклоном 1:2', draw: () => stair(150, 300), L: ["Zinapoya eni (проступь)", "Ko'tarilish (подступёнок)"],
-    d: [["Marsh nishabi", "≤ 1:2", 'M', "Yer usti qavatlarida, evakuatsiya uchun"], ["Yerto'la va chordoq", "≤ 1:1,5", 'M', "Kam yuriladi, tikroq bo'lishi mumkin"], ["Misol", "150 × 300 mm", 'O', "2·150 + 300 = 600 mm"]],
+    d: [["Marsh nishabi", "≤ 1:2", 'M', "Yer usti qavatlarida, evakuatsiya uchun"], ["Yerto'la va chordoq", "≤ 1:1,5", 'M', "Kam yuriladi, tikroq bo'lishi mumkin"], ["Misol", "150 × 300 mm", 'H', "2·150 + 300 = 600 mm"]],
     why: "Me'yor yong'indan chiqishni o'ylaydi: tutunda, olomonda va qorong'ida odam yiqilmasligi kerak. Yig'ma zavod marshlari ham shu nishabga moslangan.",
     when: "Ko'p kvartirali uy va jamoat binolari.", src: "СП 1.13130 asosidagi sharhlar" }],
   z: [["Ko'tarilish 170 mm bo'lsa, qadam qoidasi bo'yicha zinapoya eni qancha bo'lgani yaxshi?", "290 mm", "150 mm", "450 mm"], ["Nega jamoat binosida zina yotiqroq qilinadi?", "Odamlar zinaga o'rganmagan va olomon bo'ladi", "Beton arzonroq", "Lift kerak bo'lmasin"]] },

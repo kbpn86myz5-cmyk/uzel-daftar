@@ -51,10 +51,25 @@ svg .dm{paint-order:stroke;stroke:var(--card);stroke-width:3px}
 pattern path{stroke:var(--hat);stroke-width:.55;fill:none}pattern circle{fill:none;stroke:var(--hat);stroke-width:.55}
 .num circle{fill:var(--card);stroke:var(--ink);stroke-width:1}.num text{font-weight:600}
 .num.hot circle{fill:var(--ai);stroke:var(--ai)}.num.hot text{fill:var(--on)}
+summary{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:48px;cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}
+summary h2::before{content:'›';display:inline-block;width:20px;color:var(--ai)}details[open]>summary h2::before{transform:rotate(90deg) translateY(4px)}
+input{font:inherit;color:inherit;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 16px}input:focus-visible,summary:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px}#app:has(.grid){max-width:1120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;align-content:start;overflow-wrap:break-word}.card>div:last-child{padding:12px 16px 16px;display:grid;gap:6px}
+.card h3{line-height:1.25}.card strong{color:var(--ai);font-variant-numeric:tabular-nums}.card.here{outline:3px solid var(--ai)}
+.at svg{display:block;width:100%;height:auto}.card .at{border-bottom:1px solid var(--line)}.quiz.at svg{max-height:44dvh}.yop .dt,.yop .tw,.yop .tx{display:none}
+/* atlas chizmasi: k kesim, th ingichka, ax o'q, hd ko'rinmas, ten cho'zilish, com siqilish */
+.at svg{--card:#fff;--ink:#1b1d20;--dim:#5d6268;--ai:#9c3f22;--c-rc:#d5d9dc;--c-br:#e3a387;--c-bl:#e3ddcf;--c-in:#fbe9a9;--c-xp:#cfe3ee;--c-so:#dccfb8;--c-fr:#cfe6f3;--c-gr:#e6e1d6;--c-wo:#ecd0a2;--c-st:#9aa4ad;--c-me:#23262a;--c-pl:#f3f1ea;--c-air:#fff;--hat:#4a4f55;--c-pi:#d5e6cf;background:#fff}
+.k{stroke:var(--ink);stroke-width:1.5;stroke-linejoin:round}.th{stroke:var(--ink);stroke-width:.5}.is{stroke:var(--ink);stroke-width:.6;stroke-linejoin:round}.ms{stroke:#1b1d20;stroke-opacity:.22;stroke-width:.35}.ax{stroke:var(--dim);stroke-width:.7;stroke-dasharray:12 3 2 3;fill:none}.hd{stroke:var(--ink);stroke-width:.8;stroke-dasharray:5 3;fill:none}.fr{stroke:#2f7fb8;stroke-width:2}
+.rb{stroke:var(--ai);stroke-width:2;fill:none;stroke-linejoin:round;stroke-linecap:round}.rbd{fill:var(--ai)}.nd{fill:var(--card);stroke:var(--ink);stroke-width:1.2}.ten{stroke:#b3321f;fill:none}.com{stroke:var(--ink);fill:none}.zero{stroke:var(--dim);stroke-dasharray:3 3;fill:none}
+.dl{stroke:var(--ink);stroke-width:.55;fill:none}.sb{stroke:var(--ink);stroke-width:3;fill:none}.ld{fill:var(--ink)}svg .dt{font-size:10px;paint-order:stroke;stroke:var(--card);stroke-width:3px}svg .tx{font-size:10px;paint-order:stroke;stroke:var(--card);stroke-width:3px}svg .tw{font-size:10px;font-weight:600;fill:#2f6690;paint-order:stroke;stroke:var(--card);stroke-width:3px}svg .sc{font-size:9px;fill:var(--dim);text-anchor:start}svg .big{font-size:18px;font-weight:600}
+.ar,.wa,.fo,.mo{fill:none;stroke-width:1.3}.ar{stroke:var(--ink)}.arh{fill:var(--ink)}.wa{stroke:#2f7fb8}.wah{fill:#2f7fb8}.fo{stroke:#b3321f}.foh{fill:#b3321f}.mo{stroke:#2f6690;stroke-width:1}
+.com1{stroke:#1b1d20;stroke-width:.8;fill:#c9d3dc!important}.ten1{stroke:#b3321f;stroke-width:.8;fill:#f0c9c0!important}.rb1{stroke:var(--ai);stroke-width:1.1;fill:none}.hoop2{stroke:var(--ai);stroke-width:1.4;fill:none}.no{stroke:none}.scr{stroke:#3a4148;stroke-width:1.8;fill:none}
+.hd2{stroke:var(--dim);stroke-width:.9;stroke-dasharray:5 3}
 </style>
 </head>
 <body><main id="app"></main>
-<script src="axon.js"></script><script src="draw.js"></script><script src="data.js"></script><script src="umumiy.js"></script><script src="quiz.js"></script>
+<script src="axon.js"></script><script src="draw.js"></script><script src="data.js"></script><script src="umumiy.js"></script><script src="yangi.js"></script><script src="yangi2.js"></script><script src="yangi3.js"></script><script src="quiz.js"></script><script src="chizma.js"></script><script src="atlas1.js"></script><script src="atlas2.js"></script><script src="atlas3.js"></script><script src="atlas4.js"></script><script src="atlas.js"></script>
 <script>
 const KEY = 'uzel-daftar', app = document.getElementById('app');
 let st = { best: {}, seen: {} }; // best: mavzu bo'yicha eng yaxshi natija, seen: ochilgan mavzular
@@ -72,14 +87,43 @@ const legend = v => `<ol>${v.L.map((l, i) => `<li><b>${i + 1}</b><span>${l}</spa
 const cut = (t, v) => { const s = v.draw(), h = pen.last.h; return s.replace('<defs>', `<image href="img/${t.id}${t.v.indexOf(v)}k.avif" width="360" height="${h}" onload="this.parentNode.classList.add('real')"/><defs>`); };
 const axon = (t, v) => { const k = t.id + t.v.indexOf(v), [h, n] = AXON[k]; return `<svg viewBox="0 0 360 ${h}" role="img" aria-label="Hajmli ko'rinish"><image href="img/${k}a.avif" width="360" height="${h}"/>${n.map(([i, x, y, a, b]) => `${a === undefined ? '' : `<path class="lead" d="M${x} ${y}L${a} ${b}"/><circle class="dot" cx="${a}" cy="${b}" r="2"/>`}<g class="num"><circle cx="${x}" cy="${y}" r="9"/><text x="${x}" y="${y + 4}">${i}</text></g>`).join('')}</svg>`; };
 
-let offText = '';
-function home() {
+let offText = '', homeY = 0, find = '';
+const opened = new Set(['b']);
+const norm = s => s.toLowerCase().replace(/[‘’ʻʼ`´]/g, "'");
+const entry = (a, v, left, sub, right = '') => `<button data-a="${a}" data-v="${v}"><span>${left}<br><span class="dim">${sub}</span></span><span class="dim">${right}</span></button>`;
+// Qidiruv: mavzu, tur va atlas misollari ichidan, o'zbekcha ham, ruscha ham
+function results(q) {
+  const w = norm(q).split(/\s+/).filter(Boolean).map(x => x.length > 4 ? x.replace(/[аяыиоеёйь]$/, '') : x), hit = s => w.every(x => norm(s).includes(x)), out = [];
+  for (const t of TOPICS) { if (hit(t.t + ' ' + t.ru)) out.push(entry('open', t.id, t.t, t.ru)); t.v.forEach((v, j) => { if (hit([v.c, v.n, v.ru, ...v.L].join(' '))) out.push(entry('var', t.id + ':' + j, v.n, t.t)); }); }
+  for (const a of ATLAS) { if (hit(a.t + ' ' + a.ru)) out.push(entry('sheet', a.id, a.t, 'Atlas')); a.i.forEach((x, j) => { if (hit(x[0] + ' ' + x[1])) out.push(entry('sheet', a.id + ':' + j, x[0], 'Atlas: ' + a.t, x[2])); }); }
+  return out.length ? `<p class="dim">${out.length} ta topildi${out.length > 40 ? ', birinchi 40 tasi' : ''}</p><div class="list">${out.slice(0, 40).join('')}</div>` : `<p>«${q.replace(/[<&]/g, '')}» topilmadi. Boshqa so'z yoki ruscha atamani yozib ko'ring.</p>`;
+}
+function lists() {
   const state = t => st.best[t.id] ? st.best[t.id] : st.seen[t.id] ? "o'qilgan" : '';
-  show(`<h1>Konstruksiyalar daftari</h1><p class="dim">Qurilish konstruksiyalari: bino yukni qanday ko'taradi, qismlari qanday quriladi, o'lchami qancha va nega shunday. Turlari va turli davlatlar yechimi taqqoslanadi.</p>
+  const sec = (k, name, n, body) => `<details data-k="${k}"${opened.has(k) ? ' open' : ''}><summary><h2>${name}</h2><span class="dim">${n}</span></summary><div class="list">${body}</div></details>`;
+  return Object.entries(SECS).map(([k, name]) => { const ts = TOPICS.filter(t => t.s === k); return sec(k, name, `${ts.filter(t => st.seen[t.id]).length} / ${ts.length}`, ts.map(t => entry('open', t.id, t.t, [...new Set(t.v.map(v => v.c))].join(', '), state(t))).join('')); }).join('')
+    + `<h2>Atlas</h2><p class="dim">Masshtabli chizmalar: o'lcham, sababi va manbasi bilan.</p>` + Object.entries(ASECS).map(([k, name]) => { const as = ATLAS.filter(a => a.s === k); return sec('a' + k, name, as.reduce((n, a) => n + a.i.length, 0) + ' misol', as.map(a => entry('sheet', a.id, a.t, 'Tasnif: ' + a.by, st.best['a:' + a.id] || a.i.length)).join('')); }).join('');
+}
+function home() {
+  show(`<h1>Konstruksiyalar daftari</h1><p class="dim">Bino yukni qanday ko'taradi, qismlari qanday quriladi, o'lchami qancha va nega shunday. ${TOPICS.length} mavzu, ${TOPICS.reduce((n, t) => n + t.v.length, 0)} konstruksiya, atlasda ${ATLAS.reduce((n, a) => n + a.i.length, 0)} misol.</p>
   <button class="main" data-a="quiz">Aralash mashq, 8 savol</button>
-  ${Object.entries(SECS).map(([k, name]) => `<section><h2>${name}</h2><div class="list">${TOPICS.filter(t => t.s === k).map(t => `<button data-a="open" data-v="${t.id}"><span>${t.t}<br><span class="dim">${[...new Set(t.v.map(v => v.c))].join(', ')}</span></span><span class="dim">${state(t)}</span></button>`).join('')}</div></section>`).join('')}
+  <input id="find" type="search" placeholder="Qidirish: ferma, перемычка, divan" aria-label="Qidirish" autocomplete="off" value="${find.replace(/["<&]/g, '')}"><div id="res" style="display:grid;gap:12px"></div>
   <p class="dim">Bu o'quv qo'llanma. Loyiha uchun amaldagi me'yorning o'zini oching: qiymatlar tahrirga qarab o'zgaradi.</p><p class="dim" id="off">${offText}</p>`,
-  { open: id => topic(TOPICS.find(t => t.id === id)), quiz: () => quiz(pick(TOPICS)) });
+  { open: id => go(() => topic(TOPICS.find(t => t.id === id))), var: k => go(() => { const [id, j] = k.split(':'); topic(TOPICS.find(t => t.id === id), +j); }), sheet: k => go(() => { const [id, j] = k.split(':'); sheet(ATLAS.find(a => a.id === id), j); }), quiz: () => go(() => quiz(shuffle([...pick(TOPICS, 6), ...shuffle(ATLAS).slice(0, 2).flatMap(a => atlasQ(a, 1))]))) }, true);
+  const go = f => { homeY = scrollY; f(); }, inp = document.getElementById('find'), res = document.getElementById('res');
+  const draw = () => { find = inp.value; res.innerHTML = find.trim().length > 1 ? results(find.trim()) : lists(); };
+  inp.oninput = draw; draw();
+  res.addEventListener('toggle', e => { const k = e.target.dataset.k; if (k) e.target.open ? opened.add(k) : opened.delete(k); }, true);
+  scrollTo(0, homeY);
+}
+// Atlas varag'i: at - qidiruvdan kelingan misol raqami
+function sheet(a, at) {
+  show(`${back(ASECS[a.s])}<div><h1>${a.t}</h1><p class="dim" lang="ru">${a.ru}</p></div><p>Tasnif belgisi: ${a.by}.</p>
+  <p class="dim">${a.src}</p>
+  <div class="grid">${a.i.map((x, j) => `<article class="card${at === String(j) ? ' here' : ''}"><div class="at">${x[6]()}</div><div><h3>${x[0]}</h3><p class="dim" lang="ru">${x[1]}</p><strong>${x[2]}</strong><p>${x[4]}.</p><p class="dim">${TURI[x[3]]}: ${x[5]}</p></div></article>`).join('')}</div>
+  <p class="dim">Qiymatlar odatiy, birinchi taxmin uchun. Loyihada hisob va me'yor bilan tekshiriladi.</p>
+  <div class="end"><button class="main" data-a="quiz">Shu varaqdan mashq</button></div>`, { back: home, quiz: () => quiz(atlasQ(a), a) });
+  app.querySelector('.here')?.scrollIntoView({ block: 'center' });
 }
 function topic(t, i = 0, keep) {
   st.seen[t.id] = 1; save();
@@ -89,7 +133,7 @@ function topic(t, i = 0, keep) {
   <div><h2>${v.n}</h2><p class="dim" lang="ru">${v.ru}</p></div>
   <div class="draw">${axon(t, v)}</div>${legend(v)}<section><h2>Kesim va o'lchamlar</h2><div class="draw">${cut(t, v)}</div></section>
   <section><h2>Nega shunday quriladi?</h2><p>${v.why}</p></section>
-  <section><h2>O'lchamlar va sababi</h2><div>${v.d.map(([a, b, m, w]) => `<div class="size"><p><span>${a}</span><strong>${b}</strong></p><p>${w}.</p><p class="dim">${m === 'M' ? "Me'yor yoki qo'llanma talabi" : 'Odatiy qiymat, loyihada hisoblanadi'}</p></div>`).join('')}</div></section>
+  <section><h2>O'lchamlar va sababi</h2><div>${v.d.map(([a, b, m, w]) => `<div class="size"><p><span>${a}</span><strong>${b}</strong></p><p>${w}.</p><p class="dim">${{ M: "Me'yor yoki qo'llanma talabi", H: 'Hisoblangan: formula yoki geometriyadan', O: 'Odatiy qiymat, loyihada hisoblanadi' }[m]}</p></div>`).join('')}</div></section>
   <section><h2>Qayerda mos?</h2><p>${v.when}</p><p class="dim">Manba: ${v.src}</p></section>
   <section><h2>Taqqoslash</h2><div class="list">${t.v.map((x, j) => `<button data-a="tab" data-v="${j}"><span>${x.c}<br><span class="dim">${x.n}</span></span><span aria-hidden="true">${j === i ? '•' : '›'}</span></button>`).join('')}</div><p>${t.sum}</p></section>
   <section><h2>O'zbekiston sharoitida</h2><p>${t.uz}</p></section>
@@ -100,17 +144,17 @@ function topic(t, i = 0, keep) {
   if (keep) { const top = app.querySelector('.tabs').nextElementSibling.offsetTop - 70; scrollTo(0, Math.min(y, top)); } else scrollTo(0, 0);
 }
 function quiz(qs, t, i = 0, right = 0) {
-  const leave = () => t ? topic(t) : home();
+  const leave = () => !t ? home() : t.i ? sheet(t) : topic(t), key = t && (t.i ? 'a:' : '') + t.id;
   if (i === qs.length) {
     const s = `${right}/${qs.length}`;
-    if (t && right >= (parseInt(st.best[t.id]) || 0)) { st.best[t.id] = s; save(); }
-    return show(`${back('Natija')}<h1>${s} to'g'ri</h1><p>${right === qs.length ? "Hammasi to'g'ri." : "Xato qilgan savollaringizning sababi mavzu sahifasida yozilgan."}</p><div class="end"><button class="main" data-a="again">Yangi savollar</button><button data-a="back">${t ? 'Mavzuga qaytish' : "Mavzular ro'yxati"}</button></div>`,
-      { back: leave, again: () => quiz(pick(t ? [t] : TOPICS), t) });
+    if (t && right >= (parseInt(st.best[key]) || 0)) { st.best[key] = s; save(); }
+    return show(`${back('Natija')}<h1>${s} to'g'ri</h1><p>${right === qs.length ? "Hammasi to'g'ri." : "Xato qilgan savollaringizning sababi mavzu sahifasida yozilgan."}</p><div class="end"><button class="main" data-a="again">Yangi savollar</button><button data-a="back">${t ? (t.i ? 'Varaqqa qaytish' : 'Mavzuga qaytish') : "Mavzular ro'yxati"}</button></div>`,
+      { back: leave, again: () => quiz(t && t.i ? atlasQ(t) : pick(t ? [t] : TOPICS), t) });
   }
   const x = qs[i], o = shuffle(x.o);
   let svg = !x.v ? '' : x.kind.startsWith('Qaysi') ? cut(x.t, x.v) : axon(x.t, x.v); // davlat savolida o'lchamlar ham kerak
   if (x.hot) svg = svg.replace(new RegExp(`class="num">(<circle[^>]*><text[^>]*>${x.hot}<)`), 'class="num hot">$1');
-  show(`${back(`${i + 1} / ${qs.length}`)}<p class="dim">${x.t.t}. ${x.kind}</p>${svg ? `<div class="draw quiz">${svg}</div>` : ''}<h2>${x.q}</h2>
+  show(`${back(`${i + 1} / ${qs.length}`)}<p class="dim">${x.a ? 'Atlas' : x.t.t}. ${x.kind}</p>${x.m ? `<div class="draw quiz at${x.a.num ? ' yop' : ''}">${x.m[6]()}</div>` : ''}${svg ? `<div class="draw quiz">${svg}</div>` : ''}<h2>${x.q}</h2>
   <div class="opts">${o.map((a, j) => `<button data-a="ans" data-v="${j}">${a}</button>`).join('')}</div><div class="end" id="next" aria-live="polite"></div>`,
   { back: leave, next: () => quiz(qs, t, i, right), ans(j, b) {
     const ok = o[j] === x.o[0];
@@ -118,7 +162,7 @@ function quiz(qs, t, i = 0, right = 0) {
     if (!ok) b.className = 'no'; else right++;
     i++;
     const n = document.getElementById('next');
-    n.innerHTML = `<p>${ok ? "To'g'ri." : "Noto'g'ri. To'g'ri javob yashil ramkada."}${x.v && x.kind.startsWith('Qaysi') ? ` ${x.v.n}: ${x.v.when}` : ''}</p><button class="main" data-a="next">Davom etish</button>`;
+    n.innerHTML = `<p>${ok ? "To'g'ri." : "Noto'g'ri. To'g'ri javob yashil ramkada."}${x.v && x.kind.startsWith('Qaysi') ? ` ${x.v.n}: ${x.v.when}` : ''}${x.m ? ` ${x.m[0]} (${x.m[2]}). ${x.m[3]}.` : ''}</p><button class="main" data-a="next">Davom etish</button>`;
     n.scrollIntoView({ block: 'nearest' });
   } });
 }

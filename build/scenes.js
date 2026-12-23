@@ -242,3 +242,4 @@ const SCENES = {
       return s.n(1, 300, 1850, 40).n(2, 900, 1800, 34).n(3, 1500, 1410, 0, 0, 0).n(4, 1500, 420, 290); }],
 };
 module.exports = SCENES;
+Object.defineProperties(SCENES, { S: { value: S }, wall3: { value: wall3 }, roof3: { value: roof3 }, arch3: { value: arch3 } });

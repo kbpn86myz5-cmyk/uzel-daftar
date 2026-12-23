@@ -10,10 +10,10 @@ static V v(double x,double y,double z){V a={x,y,z};return a;}
 static V add(V a,V b){return v(a.x+b.x,a.y+b.y,a.z+b.z);} static V sub(V a,V b){return v(a.x-b.x,a.y-b.y,a.z-b.z);}
 static V mul(V a,double k){return v(a.x*k,a.y*k,a.z*k);} static double dot(V a,V b){return a.x*b.x+a.y*b.y+a.z*b.z;}
 static V norm(V a){return mul(a,1/sqrt(dot(a,a)));}
-enum{BG,AIR,RC,RCS,BRICK,SIL,BLOCK,INS,EPS,XPS,SOIL,FROZEN,GRAVEL,WOOD,OSB,STEEL,MEM,MEMW,PLASTER,SCREED,GLASS,FOAM,IMPR,BAR,RUBBER,DARK,BLUE,RED,MAN,WHITE,SEAT,FLOOR,SIDING,NM};
-static const char*MN[]={"bg","air","rc","rcs","brick","sil","block","ins","eps","xps","soil","frozen","gravel","wood","osb","steel","mem","memw","plaster","screed","glass","foam","impr","bar","rubber","dark","blue","red","man","white","seat","floor","siding"};
+enum{BG,AIR,RC,RCS,BRICK,SIL,BLOCK,INS,EPS,XPS,SOIL,FROZEN,GRAVEL,WOOD,OSB,STEEL,MEM,MEMW,PLASTER,SCREED,GLASS,FOAM,IMPR,BAR,RUBBER,DARK,BLUE,RED,MAN,WHITE,SEAT,FLOOR,SIDING,BR1,BR2,TILE,CAR,GREEN,FIRE,EARTH,NM};
+static const char*MN[]={"bg","air","rc","rcs","brick","sil","block","ins","eps","xps","soil","frozen","gravel","wood","osb","steel","mem","memw","plaster","screed","glass","foam","impr","bar","rubber","dark","blue","red","man","white","seat","floor","siding","br1","br2","tile","car","green","fire","earth"};
 typedef struct{int k,m,ax,n;V a,b;double r,*u;V lo,hi;}P; // k: 0 quti 1 silindr 2 prizma 3 shar
-static P pr[2000];static int np;static double px; // px: bir pikseldagi mm
+static P pr[4000];static int np;static double px; // px: bir pikseldagi mm
 static uint32_t H(int x,int y,int z){uint32_t h=x*374761393u+y*668265263u+z*2147483647u*3u+z*1274126177u;h=(h^(h>>13))*1274126177u;h^=h>>16;h*=2246822519u;return h^(h>>13);}
 static double h1(int x,int y,int z){return H(x,y,z)/4294967296.0;}
 static double sm(double t){return t*t*(3-2*t);} static double mix(double a,double b,double t){return a+(b-a)*t;}
@@ -42,9 +42,9 @@ static V tex(P*o,V p,V n,double*spec){double f,id,g;*spec=0;double s;
  case INS:{double a=fbm(v(p.x/fmax(30,px*9),p.y/fmax(9,px*3),p.z/fmax(30,px*9))),b=noise(v(p.x/fmax(14,px*5)+a*5,p.y/fmax(2.2,px*1.2)+a*7,p.z/fmax(14,px*5)));return mul(mx(C(0xb98f35),C(0xf3dc8c),.15+.55*b+.5*(a-.2)),.8+.4*a);}
  case EPS:{double w=worley(mul(p,1/fmax(5,px*4)),&id,&f);return mul(C(0xf4f5f3),.86+.14*ss(0,.22,f-w));}
  case XPS:return mul(C(0x9fc6dc),.92+.12*noise(mul(p,1/fmax(2.5,px*1.5)))+.05*fbm(mul(p,1/fmax(60,px*20))));
- case SOIL:{double a=fbm(mul(p,1/fmax(120,px*26))),b=noise(mul(p,1/fmax(7,px*2)));V c=mul(mx(C(0x6b4d33),C(0xa88359),a*1.15),.78+.42*b);double w=worley(mul(p,1/fmax(90,px*20)),&id,&f);if(id>.55&&w<.2)c=mul(C(0xa59a89),.8+.4*b);
-   if(n.y<-.5&&!(o->ax&8)){double q=noise(v(p.x/fmax(9,px*1.6),0,p.z/fmax(22,px*3.5)));c=mul(mx(C(0x4d6b2c),C(0x93a955),q),.8+.4*a);}
-   else if(!(o->ax&8)&&p.y-o->lo.y<px*9*(.6+.8*noise(mul(p,1/(px*6)))))c=mul(C(0x4b3a28),.8+.5*b);return c;}
+ case EARTH:case SOIL:{double a=fbm(mul(p,1/fmax(120,px*26))),b=noise(mul(p,1/fmax(7,px*2)));V c=mul(mx(C(0x6b4d33),C(0xa88359),a*1.15),.78+.42*b);double w=worley(mul(p,1/fmax(90,px*20)),&id,&f);if(id>.55&&w<.2)c=mul(C(0xa59a89),.8+.4*b);
+   if(n.y<-.5&&!(o->ax&8)&&o->m!=EARTH){double q=noise(v(p.x/fmax(9,px*1.6),0,p.z/fmax(22,px*3.5)));c=mul(mx(C(0x4d6b2c),C(0x93a955),q),.8+.4*a);}
+   else if(!(o->ax&8)&&o->m!=EARTH&&p.y-o->lo.y<px*9*(.6+.8*noise(mul(p,1/(px*6)))))c=mul(C(0x4b3a28),.8+.5*b);return c;}
  case FROZEN:{double a=fbm(mul(p,1/fmax(140,px*26))),b=noise(mul(p,1/fmax(8,px*2)));V c=mul(mx(C(0x55656f),C(0x93a7b3),a*1.1),.82+.36*b);double k=noise(v(p.x/(px*60),p.y/(px*7)+a*3,p.z/(px*60)));return mx(c,C(0xe4f2fa),ss(.68,.8,k));}
  case GRAVEL:{s=fmax(34,px*9);double w=worley(mul(p,1/s),&id,&f);V c=mx(mx(C(0x857f76),C(0xc9c0b0),id),C(0x9a7f66),fmod(id*17,1)*.4);double e=f-w;return mul(c,(.45+.55*ss(.02,.22,e))*(1.12-.45*w)*(.9+.2*noise(mul(p,1/fmax(4,px*1.5)))));}
  case WOOD:{V d=sub(o->hi,o->lo);int ax=o->ax&3;if(ax==3||!(o->ax&4))ax=d.x>=d.y&&d.x>=d.z?0:d.y>=d.z?1:2;double a=ax==0?p.x:ax==1?p.y:p.z,b=ax==0?p.y:p.x,c=ax==2?p.y:p.z;int no=(o-pr);double na=ax==0?fabs(n.x):ax==1?fabs(n.y):fabs(n.z);
@@ -63,6 +63,12 @@ static V tex(P*o,V p,V n,double*spec){double f,id,g;*spec=0;double s;
  case MAN:return C(0xc9ced2);case WHITE:*spec=.1;return C(0xeeeeea);case SEAT:return mul(C(0x3f5f86),.92+.14*noise(mul(p,1/fmax(5,px))));
  case FLOOR:{int a=floor(p.x/300),b=floor(p.z/300);double u=p.x-a*300.,w=p.z-b*300.,d=fmin(fmin(u,300-u),fmin(w,300-w));return mul(C(0xe2ddd3),(d<px*.8?.86:1)*(.96+.06*h1(a,b,3)));}
  case SIDING:return mul(C(0x7f98a3),.95+.08*noise(v(p.x/9,p.y/fmax(2,px),p.z/fmax(200,px*40))));
+ case BR1:return mul(C(0xb55a3c),(.8+.3*h1(o-pr,3,3))*(.86+.28*fbm(mul(p,1/fmax(14,px*3)))));
+ case BR2:return mul(C(0xdba27c),(.88+.2*h1(o-pr,3,3))*(.86+.28*fbm(mul(p,1/fmax(14,px*3)))));
+ case TILE:{double u=fabs(n.x)>.7?p.z:p.x,w=fabs(n.y)>.7?p.z:p.y;u-=floor(u/150)*150;w-=floor(w/150)*150;double d=fmin(fmin(u,150-u),fmin(w,150-w));*spec=.08;return mul(C(0xdfe9ec),d<fmax(2,px*.8)?.78:1);}
+ case CAR:*spec=.3;return C(0xb9c3c9);
+ case GREEN:return mul(mx(C(0x4d6b2c),C(0x93a955),noise(mul(p,1/fmax(9,px*2)))),.8+.4*fbm(mul(p,1/fmax(120,px*20))));
+ case FIRE:return mul(C(0xe9c9b4),.92+.14*noise(mul(p,1/fmax(4,px*1.5))));
  case GLASS:return C(0xa9d0e4);}
  return C(0xffffff);}
 static double pg(V p,int ax,int i){return ax==2?(i==0?p.x:i==1?p.y:p.z):ax==1?(i==0?p.x:i==1?p.z:p.y):(i==0?p.z:i==1?p.y:p.x);}

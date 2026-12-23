@@ -2,6 +2,7 @@
 const MAT = { // rang, naqsh
   rc: ['--c-rc', 'rc'], brick: ['--c-br', 'diag'], block: ['--c-bl', 'diag2'], ins: ['--c-in', 'zig'], xps: ['--c-xp', 'cross'], soil: ['--c-so', 'soil'], frozen: ['--c-fr', 'cross'],
   gravel: ['--c-gr', 'dots'], wood: ['--c-wo', 'grain'], steel: ['--c-st'], mem: ['--c-me'], plaster: ['--c-pl', 'fine'], screed: ['--c-pl', 'fine'], air: ['--c-air'], water: ['--c-fr'], glass: ['--c-fr'], foam: ['--c-xp', 'fine'], sil: ['--c-bl', 'diag2'], eps: ['--c-in', 'cross'], osb: ['--c-wo', 'grain'], impr: ['--c-bl', 'dots'],
+  earth: ['--c-so', 'soil'], dark2: ['--c-me'], bar2: ['--ai'], rcs2: ['--c-rc', 'rc'], br1: ['--c-br'], br2: ['--c-br', 'diag'], white: ['--c-pl'], seat: ['--c-xp'], floor: ['--c-air'], tile: ['--c-xp'], car: ['--c-st'], green: ['--c-gr', 'soil'], fire: ['--c-in', 'fine'], man: ['--c-st'], pit: ['--c-pi'],
 };
 const DEFS = `<defs>
 <pattern id="p-diag" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0V7"/></pattern>
@@ -13,22 +14,22 @@ const DEFS = `<defs>
 <pattern id="p-dots" width="9" height="9" patternUnits="userSpaceOnUse"><circle cx="2.5" cy="2.5" r="1.6"/><circle cx="7" cy="7" r="1.2"/></pattern>
 <pattern id="p-grain" width="12" height="6" patternUnits="userSpaceOnUse"><path d="M0 2Q6 0 12 2M0 5H12"/></pattern>
 <pattern id="p-fine" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M1 1h1M4 4h1"/></pattern></defs>`;
-function pen(w, h) {
-  const PAD = 34, k = (360 - 2 * PAD) / w, X = v => +(PAD + v * k).toFixed(1), Y = v => +(PAD + v * k).toFixed(1), o = [], ops = [];
-  pen.last = { k, PAD, ops, h: Math.round(2 * PAD + h * k) }; // build/build.js uchun
+function pen(w, h, y0 = 0) { // y0: noldan tepadagi qism, mm
+  const PAD = 34, k = (360 - 2 * PAD) / w, X = v => +(PAD + v * k).toFixed(1), Y = v => +(PAD + (v + y0) * k).toFixed(1), o = [], ops = [], bars = [], N = [];
+  pen.last = { k, PAD, ops, bars, N, y0, h: Math.round(2 * PAD + h * k) }; // build/build.js uchun
   const fill = (m, shape) => { const [c, p] = MAT[m]; o.push(`<${shape} fill="var(${c})" class="ln sh"/>`); if (p) o.push(`<${shape} class="sh" fill="url(#p-${p})"/>`); };
   const g = {
     r: (m, x, y, a, b) => { ops.push(['B', m, x, y, Math.max(1.6 / k, a), Math.max(1.6 / k, b)]); fill(m, `rect x="${X(x)}" y="${Y(y)}" width="${Math.max(1.6, a * k).toFixed(1)}" height="${Math.max(1.6, b * k).toFixed(1)}"`); return g; },
     p: (m, ...pt) => { ops.push(['P', m, ...pt]); fill(m, `polygon points="${pt.map(([x, y]) => X(x) + ',' + Y(y)).join(' ')}"`); return g; },
     c: (m, x, y, r) => { ops.push(['C', m, x, y, r]); fill(m, `circle cx="${X(x)}" cy="${Y(y)}" r="${(r * k).toFixed(1)}"`); return g; },
     ring: (x, y, r) => { o.push(`<circle cx="${X(x)}" cy="${Y(y)}" r="${(r * k).toFixed(1)}" class="dash"/>`); return g; },
-    l: (x1, y1, x2, y2, cls = 'ln') => { o.push(`<path d="M${X(x1)} ${Y(y1)}L${X(x2)} ${Y(y2)}" class="${cls}"/>`); return g; },
+    l: (x1, y1, x2, y2, cls = 'ln') => { bars.push([cls, x1, y1, x2, y2]); o.push(`<path d="M${X(x1)} ${Y(y1)}L${X(x2)} ${Y(y2)}" class="${cls}"/>`); return g; },
     t: (x, y, s, cls = '') => { o.push(`<text x="${X(x)}" y="${Y(y)}" class="${cls}">${s}</text>`); return g; },
     // o'lcham chiziqlari: off - mm emas, piksel
     dh: (x1, x2, y, s, off = 0) => { const a = X(x1), b = X(x2), c = Y(y) + off; o.push(`<path class="dim-l" d="M${a} ${c}H${b}M${a - 3} ${c + 3}l6-6M${b - 3} ${c + 3}l6-6"/><text class="dm" x="${(a + b) / 2}" y="${c - 5}">${s}</text>`); return g; },
     dv: (y1, y2, x, s, off = 0) => { const a = Y(y1), b = Y(y2), c = X(x) + off; o.push(`<path class="dim-l" d="M${c} ${a}V${b}M${c - 3} ${a + 3}l6-6M${c - 3} ${b + 3}l6-6"/><text class="dm" transform="translate(${c - 5} ${(a + b) / 2}) rotate(-90)">${s}</text>`); return g; },
     // raqamli belgi: (x, y) doira, (tx, ty) ko'rsatilgan joy
-    n: (i, x, y, tx, ty) => { if (tx !== undefined) o.push(`<path class="lead" d="M${X(x)} ${Y(y)}L${X(tx)} ${Y(ty)}"/><circle cx="${X(tx)}" cy="${Y(ty)}" r="2" class="dot"/>`); o.push(`<g class="num"><circle cx="${X(x)}" cy="${Y(y)}" r="9"/><text x="${X(x)}" y="${Y(y) + 4}">${i}</text></g>`); return g; },
+    n: (i, x, y, tx, ty) => { N.push([i, x, y, tx, ty]); if (tx !== undefined) o.push(`<path class="lead" d="M${X(x)} ${Y(y)}L${X(tx)} ${Y(ty)}"/><circle cx="${X(tx)}" cy="${Y(ty)}" r="2" class="dot"/>`); o.push(`<g class="num"><circle cx="${X(x)}" cy="${Y(y)}" r="9"/><text x="${X(x)}" y="${Y(y) + 4}">${i}</text></g>`); return g; },
     out: () => `<svg viewBox="0 0 360 ${Math.round(2 * PAD + h * k)}" role="img" aria-label="Kesim chizmasi">${DEFS}${o.join('')}</svg>`,
   };
   return g;
@@ -85,3 +86,12 @@ function door(d, r, sq) {
   g.r('steel', cx - 330, y + 420, 90, 600).r('steel', cx + 240, y + 420, 90, 600).r('wood', cx - 230, y + 350, 460, 480).l(cx - 150, y + 350, cx - 150, y + 60, 'thick').l(cx + 150, y + 350, cx + 150, y + 60, 'thick');
   return g.dh(x, x + d, 0, d, -8).dh(cx - r / 2, cx + r / 2, 400 + r, (sq ? '' : 'Ø ') + r, 22).n(1, cx + d / 2 - 130, 90).n(2, cx + r / 2 + 160, 400 + r * .3, cx + r * (sq ? .5 : .46), 400 + r * .3).n(3, cx, y + 590).out();
 }
+// Reja: bitta tavsifdan ham reja, ham hajmli rasm chiqadi. items: [material, x, y, en, bo'y, past, tepa] (mm, balandlik poldan), marks: [x, y], dims: ['h' yoki 'v', a, b, joyi, yozuv, siljish]
+const plan = (w, d, items, marks, dims = [], extra) => Object.assign(() => {
+  const g = pen(w, d);
+  for (const [m, x, y, a, b] of items) if (m === 'round') g.c('wood', x, y, a); else g.r(m, x, y, a, b);
+  if (extra) extra(g);
+  for (const [k, a, b, c, t, off] of dims) k === 'h' ? g.dh(a, b, c, t, off) : g.dv(a, b, c, t, off);
+  marks.forEach(([x, y], i) => g.n(i + 1, x, y));
+  return g.out();
+}, { plan: { w, d, items, marks } });
