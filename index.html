@@ -56,7 +56,7 @@ summary h2::before{content:'›';display:inline-block;width:20px;color:var(--ai)
 input{font:inherit;color:inherit;width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:10px 16px}input:focus-visible,summary:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:12px}#app:has(.grid){max-width:1120px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;align-content:start;overflow-wrap:break-word}.card>div:last-child{padding:12px 16px 16px;display:grid;gap:6px}
-.card h3{line-height:1.25}.card strong{color:var(--ai);font-variant-numeric:tabular-nums}.card.here{outline:3px solid var(--ai)}
+.card h3{line-height:1.25}.card h4{margin:10px 0 0;font-size:inherit}.card strong{color:var(--ai);font-variant-numeric:tabular-nums}.card.here{outline:3px solid var(--ai)}
 .at svg{display:block;width:100%;height:auto}.card .at{border-bottom:1px solid var(--line)}.quiz.at svg{max-height:44dvh}.yop .dt,.yop .tw,.yop .tx{display:none}
 /* atlas chizmasi: k kesim, th ingichka, ax o'q, hd ko'rinmas, ten cho'zilish, com siqilish */
 .at svg{--card:#fff;--ink:#1b1d20;--dim:#5d6268;--ai:#9c3f22;--c-rc:#d5d9dc;--c-br:#e3a387;--c-bl:#e3ddcf;--c-in:#fbe9a9;--c-xp:#cfe3ee;--c-so:#dccfb8;--c-fr:#cfe6f3;--c-gr:#e6e1d6;--c-wo:#ecd0a2;--c-st:#9aa4ad;--c-me:#23262a;--c-pl:#f3f1ea;--c-air:#fff;--hat:#4a4f55;--c-pi:#d5e6cf;background:#fff}
@@ -69,7 +69,7 @@ input{font:inherit;color:inherit;width:100%;min-height:48px;border:1px solid var
 </style>
 </head>
 <body><main id="app"></main>
-<script src="axon.js"></script><script src="draw.js"></script><script src="data.js"></script><script src="umumiy.js"></script><script src="yangi.js"></script><script src="yangi2.js"></script><script src="yangi3.js"></script><script src="quiz.js"></script><script src="chizma.js"></script><script src="atlas1.js"></script><script src="atlas2.js"></script><script src="atlas3.js"></script><script src="atlas4.js"></script><script src="atlas.js"></script>
+<script src="axon.js"></script><script src="draw.js"></script><script src="data.js"></script><script src="umumiy.js"></script><script src="yangi.js"></script><script src="yangi2.js"></script><script src="yangi3.js"></script><script src="quiz.js"></script><script src="chizma.js"></script><script src="atlas1.js"></script><script src="atlas2.js"></script><script src="atlas3.js"></script><script src="atlas4.js"></script><script src="atlas5.js"></script><script src="nega.js"></script><script src="atlas.js"></script><script src="qidir.js"></script>
 <script>
 const KEY = 'uzel-daftar', app = document.getElementById('app');
 let st = { best: {}, seen: {} }; // best: mavzu bo'yicha eng yaxshi natija, seen: ochilgan mavzular
@@ -89,14 +89,11 @@ const axon = (t, v) => { const k = t.id + t.v.indexOf(v), [h, n] = AXON[k]; retu
 
 let offText = '', homeY = 0, find = '';
 const opened = new Set(['b']);
-const norm = s => s.toLowerCase().replace(/[‘’ʻʼ`´]/g, "'");
 const entry = (a, v, left, sub, right = '') => `<button data-a="${a}" data-v="${v}"><span>${left}<br><span class="dim">${sub}</span></span><span class="dim">${right}</span></button>`;
 // Qidiruv: mavzu, tur va atlas misollari ichidan, o'zbekcha ham, ruscha ham
 function results(q) {
-  const w = norm(q).split(/\s+/).filter(Boolean).map(x => x.length > 4 ? x.replace(/[аяыиоеёйь]$/, '') : x), hit = s => w.every(x => norm(s).includes(x)), out = [];
-  for (const t of TOPICS) { if (hit(t.t + ' ' + t.ru)) out.push(entry('open', t.id, t.t, t.ru)); t.v.forEach((v, j) => { if (hit([v.c, v.n, v.ru, ...v.L].join(' '))) out.push(entry('var', t.id + ':' + j, v.n, t.t)); }); }
-  for (const a of ATLAS) { if (hit(a.t + ' ' + a.ru)) out.push(entry('sheet', a.id, a.t, 'Atlas')); a.i.forEach((x, j) => { if (hit(x[0] + ' ' + x[1])) out.push(entry('sheet', a.id + ':' + j, x[0], 'Atlas: ' + a.t, x[2])); }); }
-  return out.length ? `<p class="dim">${out.length} ta topildi${out.length > 40 ? ', birinchi 40 tasi' : ''}</p><div class="list">${out.slice(0, 40).join('')}</div>` : `<p>«${q.replace(/[<&]/g, '')}» topilmadi. Boshqa so'z yoki ruscha atamani yozib ko'ring.</p>`;
+  const r = qidir(q), blok = (h, l) => l.length ? `<p class="dim">${h}: ${l.length} ta${l.length > 40 ? ', birinchi 40 tasi' : ''}</p><div class="list">${l.slice(0, 40).map(e => entry(...e.slice(0, 5))).join('')}</div>` : '';
+  return blok('Nomida', r.nom) + blok("Imlosi o'xshash", r.yaqin) + blok('Izohida uchraydi', r.izoh) || `<p>«${q.replace(/[<&]/g, '')}» topilmadi. Boshqa so'z yoki ruscha atamani yozib ko'ring.</p>`;
 }
 function lists() {
   const state = t => st.best[t.id] ? st.best[t.id] : st.seen[t.id] ? "o'qilgan" : '';
@@ -107,7 +104,7 @@ function lists() {
 function home() {
   show(`<h1>Konstruksiyalar daftari</h1><p class="dim">Bino yukni qanday ko'taradi, qismlari qanday quriladi, o'lchami qancha va nega shunday. ${TOPICS.length} mavzu, ${TOPICS.reduce((n, t) => n + t.v.length, 0)} konstruksiya, atlasda ${ATLAS.reduce((n, a) => n + a.i.length, 0)} misol.</p>
   <button class="main" data-a="quiz">Aralash mashq, 8 savol</button>
-  <input id="find" type="search" placeholder="Qidirish: ferma, перемычка, divan" aria-label="Qidirish" autocomplete="off" value="${find.replace(/["<&]/g, '')}"><div id="res" style="display:grid;gap:12px"></div>
+  <input id="find" type="search" placeholder="Qidirish: mauerlat, ферма, divan" aria-label="Qidirish" autocomplete="off" value="${find.replace(/["<&]/g, '')}"><div id="res" style="display:grid;gap:12px"></div>
   <p class="dim">Bu o'quv qo'llanma. Loyiha uchun amaldagi me'yorning o'zini oching: qiymatlar tahrirga qarab o'zgaradi.</p><p class="dim" id="off">${offText}</p>`,
   { open: id => go(() => topic(TOPICS.find(t => t.id === id))), var: k => go(() => { const [id, j] = k.split(':'); topic(TOPICS.find(t => t.id === id), +j); }), sheet: k => go(() => { const [id, j] = k.split(':'); sheet(ATLAS.find(a => a.id === id), j); }), quiz: () => go(() => quiz(shuffle([...pick(TOPICS, 6), ...shuffle(ATLAS).slice(0, 2).flatMap(a => atlasQ(a, 1))]))) }, true);
   const go = f => { homeY = scrollY; f(); }, inp = document.getElementById('find'), res = document.getElementById('res');
@@ -119,8 +116,8 @@ function home() {
 // Atlas varag'i: at - qidiruvdan kelingan misol raqami
 function sheet(a, at) {
   show(`${back(ASECS[a.s])}<div><h1>${a.t}</h1><p class="dim" lang="ru">${a.ru}</p></div><p>Tasnif belgisi: ${a.by}.</p>
-  <p class="dim">${a.src}</p>
-  <div class="grid">${a.i.map((x, j) => `<article class="card${at === String(j) ? ' here' : ''}"><div class="at">${x[6]()}</div><div><h3>${x[0]}</h3><p class="dim" lang="ru">${x[1]}</p><strong>${x[2]}</strong><p>${x[4]}.</p><p class="dim">${TURI[x[3]]}: ${x[5]}</p></div></article>`).join('')}</div>
+  <p class="dim">${a.src}</p>${a.i[0][7] ? `<p class="dim">Manba sonning o'zini beradi. Me'yorlar sababini ko'pincha yozmaydi: «nega» izohi fizika va shu yerdagi hisobga tayanadi.</p>` : ''}
+  <div class="grid">${a.i.map((x, j) => `<article class="card${at === String(j) ? ' here' : ''}"><div class="at">${x[6]()}</div><div><h3>${x[0]}</h3><p class="dim" lang="ru">${x[1]}</p><strong>${x[2]}</strong><p>${x[4]}.</p><p class="dim">${TURI[x[3]]}: ${x[5]}</p>${x[7] ? `<h4>Turlari</h4><p>${x[7].tur}.</p><h4>Nega shu o'lcham?</h4>${x[7].d.map(([n, v, m, w, s]) => `<div class="size"><p><span>${n}</span><strong>${v}</strong></p><p>${w}.</p><p class="dim">${TURI[m]}: ${s}</p></div>`).join('')}` : ''}</div></article>`).join('')}</div>
   <p class="dim">Qiymatlar odatiy, birinchi taxmin uchun. Loyihada hisob va me'yor bilan tekshiriladi.</p>
   <div class="end"><button class="main" data-a="quiz">Shu varaqdan mashq</button></div>`, { back: home, quiz: () => quiz(atlasQ(a), a) });
   app.querySelector('.here')?.scrollIntoView({ block: 'center' });
