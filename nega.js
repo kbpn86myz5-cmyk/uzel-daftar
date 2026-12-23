@@ -95,7 +95,7 @@ const NEGA = {
     'Shifer': { tur: "40/150: to'lqini simmetrik, yonma-yon bitta to'lqin yopadi. 51/177: chetlari har xil, yarim to'lqin yopadi", d: [
       ['Profil 40/150', '40 va 150 mm', 'M', "Birinchi son to'lqin balandligi, ikkinchisi qadami. Yassi list mo'rt, to'lqin esa balandligi hisobiga egilishga ishlaydi", S17 + ', 6.4.2.2'],
       ['Reyka qadami', '≤ 750 mm', 'M', "Ashyo cho'zilishga zaif: oraliq uzaysa, qor ostida to'satdan sinadi, egilib ogohlantirmaydi", S17 + ', 6.4.2.4'],
-      ['Ustma-ustligi', '150–300 mm', 'M', "12° da 150 mm 31 mm balandlik beradi. 300 dan ortig'i ortiqcha vazn, suvdan himoya oshmaydi", S17 + ', 6.4.2.3; hisob'],
+      ['Ustma-ustligi', '150–300 mm', 'M', "12° da 150 mm 31 mm balandlik beradi. 300 mm esa 62 mm: yotiq va shamolli joyda kattasi olinadi", S17 + ', 6.4.2.3; hisob'],
       ['Kengayish choki', '12 yoki 24 m', 'M', "List ho'llanib kengayadi, quriganda qisqaradi. Bo'yalgani suvni kam shimadi, shuning uchun choki ikki barobar siyrak. 25 m dan uzun binoda shart", S17 + ', 6.4.2.7']] },
     'Profnastil': { tur: "С: devor uchun, НС: devor va yopma, Н: ko'taruvchi yopma. Harfdan keyingi son gofr balandligi, mm", d: [
       ['Nishab', '≥ 12°', 'M', "Yotiqroqda qor suvi gofrni to'ldirib, yon chok ustidan oshadi", S41],

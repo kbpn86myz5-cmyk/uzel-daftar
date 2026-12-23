@@ -1,5 +1,5 @@
 # Konstruksiyalar daftari
-Qurilish konstruksiyalari bo'yicha o'quv ilovasi: konstruksiya turlari va turli davlatlar yechimi. `umumiy.js` umumiy konstruksiyalar, `data.js` davlatlar bo'yicha uzellar (matn va chizmalar), `yangi.js`, `yangi2.js`, `yangi3.js` kengaytirilgan mavzular, `atlas1.js` ... `atlas4.js` tasniflangan masshtabli chizmalar (`chizma.js` vositasi bilan, o'lchamlar mm da), `atlas.js` ularning bo'limlari va savollari, `draw.js` chizma yordamchilari, `quiz.js` savollar. Tekshirish: `node test.js`.
+Qurilish konstruksiyalari bo'yicha o'quv ilovasi: konstruksiya turlari va turli davlatlar yechimi. `umumiy.js` umumiy konstruksiyalar, `data.js` davlatlar bo'yicha uzellar (matn va chizmalar), `yangi.js`, `yangi2.js`, `yangi3.js` kengaytirilgan mavzular, `atlas1.js` ... `atlas5.js` tasniflangan masshtabli chizmalar (`chizma.js` vositasi bilan, o'lchamlar mm da), `nega.js` tom qismlarining tasnifi va har o'lcham sababi, `qidir.js` imlo xatosiga chidamli qidiruv, `atlas.js` ularning bo'limlari va savollari, `draw.js` chizma yordamchilari, `quiz.js` savollar. Tekshirish: `node test.js`.
 `M` belgisi: me'yor yoki qo'llanma talabi. `O`: odatiy qiymat. `H`: hisoblangan (geometriya yoki statika). Atlas misoli: `[nomi, ruscha, qiymat, belgi, izoh, manba, chizma]`.
 
 ## Rasmlar
