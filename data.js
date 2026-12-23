@@ -48,7 +48,7 @@ const TOPICS = [
     L: ["Beton devor (бетонная стена)", "Surtma qatlam va drenaj plitasi (обмазка, дренажная мембрана)", "Shag'al to'ldirma (дренирующая засыпка)", "Teshikli drenaj quvuri (дренажная труба)", "Uydan tashqariga nishab (уклон от здания)"],
     d: [["Quvur joyi", "poydevor tagi atrofida", 'M', "Suv pol ostiga yetmasdan yig'iladi"], ["Yer nishabi", "uydan tashqariga", 'M', "Eng arzon himoya: tom va yomg'ir suvi devorga bormaydi"]],
     why: "Suv bosim hosil qilmasa, devor uni to'xtatishi ham shart emas. Shag'al va quvur suvni pastga tushirib olib ketadi. Arzon, lekin quvur loyqa bilan to'lsa, himoya yo'qoladi: geotekstil va tozalash og'zi kerak.",
-    when: "Suv chiqarib yuborish mumkin bo'lgan qiyalik, sizot suvi poldan past joy.", src: 'IRC R405, R406' }],
+    when: "Suv chiqarib yuborish mumkin bo'lgan qiyalik, sizot suvi poldan past joy.", src: 'IRC R401.3, R405, R406' }],
   z: [["Nega gidroizolyatsiya pardasi devorning tashqi tomoniga qo'yiladi?", "Suv bosimi uni devorga siqib turadi", "Ichkarida quyosh ta'sir qiladi", "Tashqarida arzonroq tushadi"], ["Oq vannada suv asosan qayerdan o'tib ketishi mumkin?", "Yoriq va ish choklaridan", "Beton zarralari ichidan", "Armatura ichidan"]] },
 
 { id: 'bosh', s: 'p', t: "Zaif va muzlagan grunt", ru: 'Слабые и вечномёрзлые грунты',

@@ -12,7 +12,7 @@ function farq(a, b, lim) {
 }
 let yozuvlar; // [turi, kalit, nomi, izohi, qiymati, nom matni, qolgan matn]
 const indeks = () => yozuvlar ??= [
-  ...TOPICS.flatMap(t => [['open', t.id, t.t, t.ru, '', t.t + ' ' + t.ru, t.q + ' ' + t.sum + ' ' + t.uz], ...t.v.map((v, j) => ['var', t.id + ':' + j, v.n, t.t, '', [v.c, v.n, v.ru].join(' '), [...v.L, v.why, v.when, ...v.d.flat()].join(' ')])]),
+  ...TOPICS.flatMap(t => [['open', t.id, t.t, t.ru, '', t.t + ' ' + t.ru, t.q + ' ' + t.sum + ' ' + t.uz], ...t.v.map((v, j) => ['var', t.id + ':' + j, v.n, t.t, '', [v.c, v.n, v.ru].join(' '), [...v.L, v.why, v.when, ...v.d.flat(), v.tur, ...v.x.flat()].join(' ')])]),
   ...ATLAS.flatMap(a => [['sheet', a.id, a.t, 'Atlas', '', a.t + ' ' + a.ru, a.by + ' ' + a.src], ...a.i.map((x, j) => ['sheet', a.id + ':' + j, x[0], 'Atlas: ' + a.t, x[2], x[0] + ' ' + x[1], [x[2], x[4], x[7] ? x[7].tur + ' ' + x[7].d.flat().join(' ') : ''].join(' ')])]),
 ].map(e => [...e, tekis(e[5]), tekis(e[6])]);
 // Natija: { nom: nomida bor, izoh: matnida bor, yaqin: imlosi o'xshash }
