@@ -1,6 +1,6 @@
 // node test.js
 const fs = require('fs'), assert = require('assert');
-const src = ['axon.js', 'draw.js', 'data.js', 'umumiy.js', 'yangi.js', 'yangi2.js', 'yangi3.js', 'quiz.js', 'chizma.js', 'atlas1.js', 'atlas2.js', 'atlas3.js', 'atlas4.js', 'atlas5.js', 'nega.js', 'atlas.js', 'qidir.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
+const src = ['axon.js', 'draw.js', 'data.js', 'umumiy.js', 'yangi.js', 'yangi2.js', 'yangi3.js', 'quiz.js', 'chizma.js', 'atlas1.js', 'atlas2.js', 'atlas3.js', 'atlas4.js', 'atlas5.js', 'atlas6.js', 'atlas7.js', 'atlas8.js', 'nega.js', 'atlas.js', 'qidir.js'].map(f => fs.readFileSync(__dirname + '/' + f, 'utf8')).join('\n');
 const { AXON, TOPICS, SECS, questions, pick, ATLAS, ASECS, atlasQ, truss, qidir, NEGA } = new Function(src + ';return{AXON,TOPICS,SECS,questions,pick,ATLAS,ASECS,atlasQ,truss,qidir,NEGA}')();
 assert.equal(new Set(TOPICS.map(t => t.id)).size, TOPICS.length);
 let n = 0, q = 0;
@@ -31,19 +31,17 @@ for (const a of ATLAS) {
   assert.equal(new Set(a.i.map(x => x[0])).size, a.i.length, a.id + ': takror nom');
   for (const x of a.i) {
     m++; const at = a.id + ' ' + x[0], svg = x[6]();
-    assert((x.length === 7 || NEGA[a.id]) && x.every(Boolean) && /^[MHO]$/.test(x[3]) && !/\.$/.test(x[4]), at);
+    assert((x.length === 7 || x[7]) && x.every(Boolean) && /^[MHO]$/.test(x[3]) && !/\.$/.test(x[4]), at);
     assert(!/NaN|undefined|Infinity/.test(svg) && svg.length > 700, at + ': chizma');
     // yozuvlar rasm ichida: gorizontal yozuv chetdan chiqib kesilmasin
     for (const [, st, X, s] of svg.matchAll(/<text class="(?:dt|tx|tw)"(?: style="text-anchor:(\w+)")? x="([-\d.]+)" y="[-\d.]+">([^<]*)</g)) { const w = s.length * 5.1, l = st === 'start' ? +X : st === 'end' ? X - w : X - w / 2; assert(l > -4 && l + w < 346, `${at}: "${s}" ${Math.round(l)}..${Math.round(l + w)}`); }
   }
   for (const x of atlasQ(a, 99)) assert(x.o.length >= 3 && new Set(x.o).size === x.o.length, a.id + ' savol: ' + x.m[0]);
 }
-// tom qismlari: har birida tasnif va kamida ikkita o'lcham sababi
+// tasnifi bor misollar: har birida tur va kamida ikkita o'lcham sababi
 let k = 0;
-for (const [id, g] of Object.entries(NEGA)) {
-  const a = ATLAS.find(a => a.id === id); assert.deepEqual(Object.keys(g).sort(), a.i.map(x => x[0]).sort(), id);
-  for (const [nom, z] of Object.entries(g)) { assert(z.tur && z.d.length >= 2, nom); for (const r of z.d) { k++; assert(r.length === 5 && r.every(Boolean) && /^[MHO]$/.test(r[2]) && !/\.$/.test(r[3]), nom + ': ' + r[0]); } }
-}
+for (const [id, g] of Object.entries(NEGA)) assert.deepEqual(Object.keys(g).sort(), ATLAS.find(a => a.id === id).i.map(x => x[0]).sort(), id);
+for (const a of ATLAS) for (const x of a.i) if (x[7]) { const z = x[7], nom = a.id + ' ' + x[0]; assert(z.tur && !/\.$/.test(z.tur) && z.d.length >= 2, nom); for (const r of z.d) { k++; assert(r.length === 5 && r.every(Boolean) && /^[MHO]$/.test(r[2]) && !/\.$/.test(r[3]), nom + ': ' + r[0]); } }
 // nega.js dagi hisoblar qayta tekshiriladi
 const rad = d => d * Math.PI / 180, W = (b, h) => b * h * h / 6, sig = (M, w) => M * 1e6 / w, yaq = (a, b, e, s) => assert(Math.abs(a - b) <= e, `${s}: ${a}`);
 yaq(4.5 * Math.tan(rad(35)), 3.15, .01, 'konyok'); yaq(4.5 / Math.cos(rad(35)), 5.5, .02, 'uzunlik'); yaq(5.2 / Math.cos(rad(35)), 6.35, .01, 'chiqish bilan');
@@ -56,9 +54,16 @@ yaq(Math.hypot(3.5, 3.5, 2.45), 5.52, .01, 'diagonal'); yaq(5.52 / (3.5 / Math.c
 yaq(85 * Math.sin(rad(22)), 32, .3, 'cherepitsa'); yaq(75 * Math.sin(rad(30)), 37, .6, '30°'); yaq(Math.sqrt(2 * 9.81 * 32 / 1.25), 22.5, .5, 'shamol'); yaq(250 * Math.sin(rad(12)), 52, .1, 'profnastil'); yaq(150 * Math.sin(rad(12)), 31, .3, 'shifer');
 for (const [u, d] of [[300, 6], [200, 12], [120, 15]]) yaq(u * Math.sin(rad(d)), 35, 7, 'bitum ' + u);
 yaq(Math.sqrt(4 * 162 / Math.PI) * 10, 144, .5, 'quvur'); yaq(Math.sqrt(4 * 81 / Math.PI) * 10, 102, .5, 'ikki quvur'); yaq(Math.sqrt(4 * 150 / Math.PI) * 10, 140, 2, '100 m²'); yaq(4.5 * Math.sin(rad(35)), 2.6, .03, 'qor'); yaq(Math.atan(Math.tan(rad(35)) / Math.SQRT2) * 180 / Math.PI, 26, .5, 'endova');
+// uy ichi va muhandislik tizimlari (atlas6–8)
+const oq = (l, d) => l / 1e3 / (Math.PI * (d / 1e3) ** 2 / 4), db = x => 10 ** (-x / 10);
+yaq(5000 * .0015, 7.5, .01, 'laminat'); yaq(3.4 * 20 / .2 / 60, 5.7, .1, 'suv toshishi'); yaq(32 * 230 / 1e3, 7.4, .05, 'plita'); yaq(2 * 20 * 16 * .0175 / 2.5, 4.5, .05, 'kuchlanish'); yaq(2 * 20 * 16 * .0175 / 1.5, 7.5, .05, 'kuchlanish 1,5');
+yaq(18 * 150 * 1.2 / .5, 6500, 30, 'lyumen'); yaq(2 * 1.9 * Math.tan(rad(20)), 1.4, .02, 'nur'); yaq(1 / db(15), 32, .5, "g'isht"); yaq(1 / db(25), 316, .5, 'beton'); yaq(2 * Math.atan(.72 / 2.2) * 180 / Math.PI, 36, .5, 'ekran'); yaq(2 * Math.atan(.72 / 2.7) * 180 / Math.PI, 30, .5, 'ekran 2');
+yaq(35.6 * 3, 107, .5, 'kirim'); yaq(60 / 3600 / .0196, .85, .01, 'kanal'); yaq(oq(400 / 3.6, 150), 6.3, .05, "so'rg'ich"); yaq(oq(400 / 3.6, 100), 14, .2, "so'rg'ich 100"); yaq(.335 * 107 * 20 * .8, 574, 2, 'rekuperator');
+yaq(17.6 / .15, 117, .5, 'halqa'); yaq(6000 * 12e-6 * 20, 1.4, .05, 'styajka'); yaq(5 * 2.6 * .03, .39, .001, 'oyna'); yaq(8.7 * 2.7, 23.5, .05, 'oshxona'); yaq(4000 * Math.tan(rad(10)), 705, 1, "mo'ri");
+yaq(oq(.12, 12), 1.06, .01, 'umivalnik'); yaq(oq(.25, 12), 2.2, .02, 'vanna'); yaq(oq(.25, 16), 1.24, .01, 'vanna 16'); yaq(80 * 45 / 25, 144, .1, 'boyler'); yaq(80 * 4.19 * 45 / 3600, 4.2, .05, 'boyler isishi'); yaq(.055 * 9810, 540, 1, 'sifon'); yaq(4 * .2 * 3, 2.4, .001, 'septik');
 // qidiruv: imlo xatosi va kirillcha
 const bosh = q => { const r = qidir(q); return [...r.nom, ...r.yaqin].slice(0, 6).map(e => e[2]).join('|'); };
-for (const [q, nom] of [['Mourlat', 'Mauerlat'], ['maurlat', 'Mauerlat'], ['мауерлат', 'Mauerlat'], ['МАУЭРЛАТ', 'Mauerlat'], ['mauerlat', 'Mauerlat'], ['stropilo', "Stropila oyog'i"], ['стропила', 'stropila'], ['obreshotka', 'Obreshyotka'], ['абрешетка', 'Obreshyotka'], ['kobylka', 'Kobilka'], ['lejin', 'Lejen'], ['cherepisa', 'cherepitsa'], ['шифер', 'Shifer'], ['ферма', 'erma'], ['перемычка', 'erem'], ['divan', 'ivan']]) assert(bosh(q).includes(nom), q + ' -> ' + bosh(q));
+for (const [q, nom] of [['Mourlat', 'Mauerlat'], ['maurlat', 'Mauerlat'], ['мауерлат', 'Mauerlat'], ['МАУЭРЛАТ', 'Mauerlat'], ['mauerlat', 'Mauerlat'], ['stropilo', "Stropila oyog'i"], ['стропила', 'stropila'], ['obreshotka', 'Obreshyotka'], ['абрешетка', 'Obreshyotka'], ['kobylka', 'Kobilka'], ['lejin', 'Lejen'], ['cherepisa', 'cherepitsa'], ['шифер', 'Shifer'], ['ферма', 'erma'], ['перемычка', 'erem'], ['розетка', 'ozetka'], ['rozetka', 'ozetka'], ['плинтус', 'lintus'], ['вай-фай', 'Wi-Fi'], ['wifi', 'Wi-Fi'], ['выключатель', 'klyuchatel'], ['канализация', 'analizatsiya'], ['радиатор', 'adiator'], ['divan', 'ivan']]) assert(bosh(q).includes(nom), q + ' -> ' + bosh(q));
 assert(!Object.values(qidir('qwrtzxv')).flat().length);
-console.log(`Atlas: ${ATLAS.length} varaq, ${m} misol, tomda ${k} o'lcham sababi`);
+console.log(`Atlas: ${ATLAS.length} varaq, ${m} misol, ${k} o'lcham sababi`);
 console.log(`OK: ${TOPICS.length} mavzu, ${n} chizma, ${q} savol`);

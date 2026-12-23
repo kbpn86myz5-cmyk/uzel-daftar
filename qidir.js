@@ -1,7 +1,7 @@
 // Qidiruv: lotincha ham, kirillcha ham, imlo xatosi bilan ham (Mourlat, мауерлат, stropilo)
 const KIR = { а: 'a', б: 'b', в: 'v', г: 'g', д: 'd', е: 'e', ё: 'yo', ж: 'j', з: 'z', и: 'i', й: 'y', к: 'k', л: 'l', м: 'm', н: 'n', о: 'o', п: 'p', р: 'r', с: 's', т: 't', у: 'u', ф: 'f', х: 'x', ц: 's', ч: 'ch', ш: 'sh', щ: 'sh', ъ: '', ы: 'i', ь: '', э: 'e', ю: 'yu', я: 'ya', ў: "o", қ: 'q', ғ: 'g', ҳ: 'h' };
 // Bitta yozuvga keltirish: apostrofsiz, lotincha, qo'sh harfsiz
-const tekis = s => s.toLowerCase().replace(/[‘’ʻʼ`´']/g, '').replace(/[а-яёўқғҳ]/g, c => KIR[c] ?? c).replace(/shch/g, 'sh').replace(/ts/g, 's').replace(/y([oeua])/g, '$1').replace(/w/g, 'v').replace(/y/g, 'i').replace(/([a-z])\1+/g, '$1');
+const tekis = s => s.toLowerCase().replace(/wi-fi|вай[- ]?фай/g, 'wifi').replace(/[‘’ʻʼ`´']/g, '').replace(/[а-яёўқғҳ]/g, c => KIR[c] ?? c).replace(/shch/g, 'sh').replace(/ts/g, 's').replace(/y([oeua])/g, '$1').replace(/w/g, 'v').replace(/y/g, 'i').replace(/([a-z])\1+/g, '$1');
 const ozak = w => w.length > 4 ? w.replace(/(ga|da|ni|ning|lar|lari|[aioeu])$/, '') : w;
 // a so'zi b so'zining boshiga necha harf farq bilan to'g'ri keladi (chegara: lim)
 function farq(a, b, lim) {
