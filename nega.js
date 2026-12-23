@@ -140,4 +140,3 @@ const NEGA = {
       ['Chizmada', '616 mm', 'H', "Tomchi qoplama chetidan tushadi, stropila uchidan emas: masofa devor yuzidan qoplama chetigacha o'lchanadi", 'chizma geometriyasi']] },
   },
 };
-for (const a of ATLAS) if (NEGA[a.id]) for (const x of a.i) x[7] = NEGA[a.id][x[0]];
